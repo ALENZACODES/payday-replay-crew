@@ -24,7 +24,7 @@ import pytest
 _ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 _REPLAY = os.path.join(_ROOT, "skills", "payday-replay", "replay.py")
 _SAMPLE = os.path.join(
-    _ROOT, "..", "payday-replay", "docs", "sample.json"
+    _ROOT, "skills", "payday-replay", "sample.json"
 )
 _PYTHON = sys.executable
 

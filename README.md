@@ -1,6 +1,6 @@
 # Payday Replay Crew
 
-A Kiro Crew companion to [Payday Replay](../payday-replay), by John Khan,
+A Kiro Crew companion to [Payday Replay](https://github.com/ALENZACODES/payday-replay) ([live app](https://alenza.dev/payday-replay/)), by John Khan,
 Toronto, Ontario. It brings the same 30-day cash-flow analysis into a Crew chat
 session so you can check a month without opening a browser.
 
@@ -29,6 +29,7 @@ payday-replay-crew/
 │   └── payday-replay/
 │       ├── SKILL.md                    skill knowledge file
 │       ├── replay.py                   command-line entry point
+│       ├── sample.json                 bundled sample scenario
 │       └── engine/                     engine modules (see note below)
 │           ├── __init__.py
 │           ├── model.py
@@ -57,7 +58,8 @@ modified here. If you update the web app engine, copy the new versions into
 python skills/payday-replay/replay.py path/to/scenario.json
 ```
 
-The scenario JSON format matches `../payday-replay/docs/sample.json`:
+The scenario JSON format matches `skills/payday-replay/sample.json` (the
+canonical sample bundled in this repo):
 
 ```json
 {
@@ -78,13 +80,13 @@ validation errors, printing each error on its own line.
 
 ## Running the tests
 
-The test suite requires Python 3 and pytest. Using the project venv:
+The test suite requires Python 3 and pytest. Install pytest if needed:
 
 ```
-/tmp/kiroween-build/venv/bin/python -m pytest -q
+pip install pytest
 ```
 
-Or with any pytest-capable Python 3 installation:
+Then run from the repo root:
 
 ```
 python -m pytest -q
@@ -100,6 +102,11 @@ relative paths that exist inside the app root, and the `check-a-month` command
 entry.
 
 ## Installing in Kiro Crew
+
+> **Note.** The app has not been installed in a live Crew gateway. It was
+> validated with the test suite (`python -m pytest -q`) and the manifest
+> checks in `tests/test_manifest.py`. The curl commands below are the
+> documented install path for when a gateway is available.
 
 ```bash
 curl -X POST http://localhost:5476/api/apps/install \
