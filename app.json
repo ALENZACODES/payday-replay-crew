@@ -1,0 +1,34 @@
+{
+  "name": "payday-replay-crew",
+  "version": "0.1.0",
+  "displayName": "Payday Replay Crew",
+  "description": "Chat companion to the Payday Replay web app. Enter a 30-day register in conversation and get the on-time low, ghost low, replay moves, and ending balance. no browser needed.",
+  "author": "John Khan",
+  "license": "MIT",
+  "tags": ["finance", "budget", "payday", "replay", "cash-flow", "register"],
+  "highlights": [
+    "Enter transactions in plain language and let the agent assemble the register for you",
+    "Get the on-time low, ghost low, replay moves, and ending balance in chat",
+    "Numbers are identical to the Payday Replay web app. same engine, same rules",
+    "Ghost Mode shows what happens if your paycheck is late by up to 5 days",
+    "Replay optimizer finds the fewest authorized date changes that keep every timeline above zero",
+    "No bank link, no account, no data sent anywhere. runs locally"
+  ],
+  "agents": ["agents/payday-coach.json"],
+  "skills": ["skills/payday-replay"],
+  "contributes": {
+    "commands": [
+      {
+        "id": "check-a-month",
+        "title": "Check a month",
+        "subtitle": "Open a Payday Replay chat",
+        "icon": "CalendarDays",
+        "keywords": ["payday", "budget", "replay", "register", "shortfall", "ghost"],
+        "prompt": "I want to check my finances for the next 30 days. Help me enter my register and run the Payday Replay analysis."
+      }
+    ]
+  },
+  "permissions": {
+    "network": false
+  }
+}
