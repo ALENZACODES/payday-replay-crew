@@ -76,7 +76,11 @@ canonical sample bundled in this repo):
 ```
 
 The tool exits with code 0 on success and code 1 when the scenario has
-validation errors, printing each error on its own line.
+validation errors, printing each error on its own line. After the numbers it
+prints the verdict (`CLEAR`, `REPLAY CLEAR` or `NO SAFE REPLAY`), the one line
+message and how many permitted schedules were checked. With a three day delay
+on the sample the verdict is `NO SAFE REPLAY`, and the move is labelled
+`Closest option (still short)` so it is never read as a fix.
 
 ## Running the tests
 
@@ -94,7 +98,9 @@ python -m pytest -q
 
 `tests/test_replay_cli.py` runs the CLI on the sample scenario and checks the
 four reference values (-$85.00, -$130.00, $65.00, $470.00) plus both move
-labels, the exit codes, and the no-ghost case.
+labels, the exit codes, the no-ghost case and the verdict line (including
+NO SAFE REPLAY with a three day delay). The suite has 50 tests: 46 written with
+Kiro and 4 added outside Kiro for the verdict line.
 
 `tests/test_manifest.py` checks `app.json` against the Kiro Crew manifest
 validation rules: kebab-case name, semver version, non-empty required fields,

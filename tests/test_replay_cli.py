@@ -159,3 +159,56 @@ def test_no_ghost_line_when_delay_is_zero():
         assert "Ghost low:" not in result.stdout
     finally:
         os.unlink(path)
+
+
+# ---------------------------------------------------------------------------
+# The verdict is always printed (made outside Kiro, after an outside review)
+# ---------------------------------------------------------------------------
+
+def _run_with_delay(days):
+    with open(_SAMPLE, encoding="utf-8") as fh:
+        data = json.load(fh)
+    data["ghost_delay_days"] = days
+    with tempfile.NamedTemporaryFile("w", suffix=".json", delete=False) as tf:
+        json.dump(data, tf)
+        path = tf.name
+    try:
+        return _run([path])
+    finally:
+        os.unlink(path)
+
+
+def test_sample_prints_replay_clear_verdict():
+    out = _run([_SAMPLE]).stdout
+    assert "Verdict: REPLAY CLEAR" in out
+    assert "Schedules checked: 4, 1 feasible" in out
+    assert "Closest option" not in out
+
+
+def test_dead_end_prints_no_safe_replay():
+    r = _run_with_delay(3)
+    assert r.returncode == 0
+    assert "Verdict: NO SAFE REPLAY" in r.stdout
+    assert "Replay worst:   -$30.00" in r.stdout
+    assert "Closest option (still short)" in r.stdout
+    assert "Move:" not in r.stdout, "a dead end must not present its closest option as a move to make"
+
+
+def test_ghost_off_and_safe_month_prints_clear():
+    data = {"name": "Easy", "start_balance": "900.00", "horizon_days": 30, "ghost_delay_days": 0,
+            "transactions": [{"id": "r", "label": "Rent", "amount": "-300.00", "day": 3, "kind": "fixed"}]}
+    with tempfile.NamedTemporaryFile("w", suffix=".json", delete=False) as tf:
+        json.dump(data, tf)
+        path = tf.name
+    try:
+        out = _run([path]).stdout
+    finally:
+        os.unlink(path)
+    assert "Verdict: CLEAR" in out
+
+
+def test_skill_md_only_points_at_files_that_ship_with_the_app():
+    text = open(os.path.join(_ROOT, "skills", "payday-replay", "SKILL.md"), encoding="utf-8").read()
+    assert "../payday-replay/docs/sample.json" not in text
+    assert os.path.exists(os.path.join(_ROOT, "skills", "payday-replay", "sample.json"))
+    assert "skills/payday-replay/sample.json" in text

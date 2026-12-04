@@ -24,7 +24,7 @@ python skills/payday-replay/replay.py <scenario.json>
 
 ## Scenario JSON format
 
-Match `../payday-replay/docs/sample.json` exactly.
+Match the bundled `skills/payday-replay/sample.json` exactly. It is inside this app, next to `replay.py`, so the path works wherever the app is installed.
 
 ```json
 {
@@ -85,9 +85,12 @@ For the sample scenario above, `replay.py` prints:
 On-time low:  -$85.00
 Ghost low:    -$130.00
 Move: Headphones  day 3 → day 11
-Move: Equipment   day 5 → day 12
+Move: Equipment  day 5 → day 12
 Ending balance: $470.00
 Replay worst:   $65.00
+Verdict: REPLAY CLEAR
+2 authorized changes lift the worst balance from -$130.00 to $65.00.
+Schedules checked: 4, 1 feasible
 ```
 
 - **On-time low**, worst daily balance in the base timeline (outflows post
@@ -98,6 +101,14 @@ Replay worst:   $65.00
   no moves are needed.
 - **Ending balance**, balance at end of the last day in the base timeline.
 - **Replay worst**, worst balance after the recommended moves are applied.
+- **Verdict**, one of `CLEAR`, `REPLAY CLEAR` or `NO SAFE REPLAY`, followed by
+  the one line message and how many permitted schedules were checked.
+
+With the sample and a three day delay (`ghost_delay_days` 3) no authorized
+schedule is safe, so the tool prints `NO SAFE REPLAY`, labels the line
+`Closest option (still short): Equipment  day 5 → day 12` and reports a
+replay worst of `-$30.00`. Always tell the user the verdict first. Never call a
+`NO SAFE REPLAY` result safe, and never describe the closest option as a fix.
 
 When the scenario is invalid, `replay.py` prints the error messages and exits
 with code 1. Present each error to the user as a numbered list and offer to fix

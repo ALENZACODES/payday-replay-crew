@@ -4,7 +4,7 @@
 Usage:
     python replay.py <scenario.json>
 
-Reads a scenario JSON file (same format as payday-replay/docs/sample.json),
+Reads a scenario JSON file (same format as sample.json, which sits next to this file),
 runs the full Payday Replay engine, and prints:
 
     On-time low:  <amount>
@@ -12,6 +12,11 @@ runs the full Payday Replay engine, and prints:
     Move: <label>  day N → day M   (one line per optimizer move, if any)
     Ending balance: <amount>
     Replay worst:   <amount>
+    Verdict: CLEAR, REPLAY CLEAR or NO SAFE REPLAY, then the one line message
+    Schedules checked: <n>, <f> feasible
+
+When the verdict is NO SAFE REPLAY the Move lines are labelled "Closest option (still short)"
+because no authorized schedule keeps every timeline at or above zero.
 
 Exits with code 1 and prints validation errors when the scenario is invalid.
 
@@ -72,11 +77,16 @@ def main(argv=None):
         print(f"Ghost low:    {fmt(ghost['worst'])}")
 
     rep = result["replay"]
+    safe = rep.get("feasible", False)
     for move in rep["moves"]:
-        print(f"Move: {move['label']}  day {move['from_day']} \u2192 day {move['to_day']}")
+        prefix = "Move" if safe else "Closest option (still short)"
+        print(f"{prefix}: {move['label']}  day {move['from_day']} \u2192 day {move['to_day']}")
 
     print(f"Ending balance: {fmt(on_time['ending'])}")
     print(f"Replay worst:   {fmt(rep['worst'])}")
+    print(f"Verdict: {result['verdict']}")
+    print(result["message"])
+    print(f"Schedules checked: {rep['schedules_checked']}, {rep.get('feasible_count', 0)} feasible")
 
 
 if __name__ == "__main__":
