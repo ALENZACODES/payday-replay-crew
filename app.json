@@ -42,7 +42,7 @@
           "shortfall",
           "ghost"
         ],
-        "prompt": "I want to check my finances for the next 30 days. Help me enter my register and run the Payday Replay analysis."
+        "prompt": "I want to check my next 30 days. Load the payday-replay skill first. Help me list my income and bills, ask me which flexible purchases may move and to which one alternative day, then run skills/payday-replay/replay.py on the finished register and report the numbers it returns without working anything out yourself."
       }
     ]
   },

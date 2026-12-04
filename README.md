@@ -103,17 +103,32 @@ entry.
 
 ## Local install notes
 
-Kiro Crew's publishing guide says a local folder can be installed with `kirocrew app install /absolute/path/to/payday-replay-crew`, or by sending that path to the Crew gateway's `/api/apps/install` route. A local install copies and registers the app and does not run an `onInstall` step. This app needs none: it is a manifest, one agent, one skill and a standard library Python script, with no build and no dependencies beyond Python 3. The store art is `assets/icon.png` (512 by 512, opaque) and `assets/screenshots/main.png`, which is a picture of the command line tool's output on the bundled sample, not a Crew chat. I have not run this install, because `kirocrew` was not available here and getting it uses the Kiro account. After installing, the first thing to try is the Cmd+K command "Check a month", then paste the sample month.
+Kiro Crew's publishing guide says a local folder can be installed with `kirocrew app install /absolute/path/to/payday-replay-crew`, or by sending that path to the Crew gateway's `/api/apps/install` route. A local install copies and registers the app and does not run an `onInstall` step. This app needs none: it is a manifest, one agent, one skill and a standard library Python script, with no build and no dependencies beyond Python 3. The store art is `assets/icon.png` (512 by 512, opaque) and `assets/screenshots/main.png`, which is a picture of the command line tool's output on the bundled sample, not a Crew chat. The install and enable steps were run in a throwaway home folder (see Installing in Kiro Crew below). After installing, the first thing to try is the Cmd+K command "Check a month", then paste the sample month.
 
 ## Installing in Kiro Crew
 
-> **Note.** The app has not been installed in a live Crew gateway. On Dec 3
-> 2026 the `kirocrew` command was not on this machine, and the only way to get it
-> was `kiro-cli crew`, which downloads Crew and uses the Kiro account. The free
-> Kiro plan was already used up and nothing was to be paid for, so I did not run
-> it. The app was validated with the test suite (`python -m pytest -q`) and the
-> manifest checks in `tests/test_manifest.py` only. The curl commands below are
-> the documented install path for when a gateway is available.
+> **What was checked, and what was not (Dec 3 to 4 2026).** I installed the
+> standalone Kiro Crew command line (`kirocrew` 0.14.1, from the installer on
+> download.crew.kiro.dev) into a throwaway home folder, with no sign in and no
+> Kiro credits. `kirocrew app install` accepted this folder, the app showed as
+> `payday-replay-crew 0.1.0`, and after I trusted this one app in that throwaway
+> configuration, `kirocrew app enable` registered it and its skill. A local gateway
+> then started on port 5477, and its apps route returned this manifest with the
+> app enabled, including the Check a month command. Two things were not
+> verified. The gateway did not write the coach agent's derived spec (it refuses
+> to write specs from that throwaway home folder), so the agent did not register
+> there. And I never opened a chat, because that needs a signed in Kiro account and
+> credits and nothing was to be paid for. So this is an install and manifest check,
+> not a chat test. The command line tool itself is covered by `tests/test_replay_cli.py`.
+
+```bash
+kirocrew app install /absolute/path/to/payday-replay-crew
+kirocrew app enable payday-replay-crew
+```
+
+Crew refuses third party apps by default. Trust this one app from the dashboard's
+App Store, or run `kirocrew config set agent.apps_trusted '["payday-replay-crew"]'`.
+The gateway route works too:
 
 ```bash
 curl -X POST http://localhost:5476/api/apps/install \

@@ -96,9 +96,11 @@ format, the output format of `replay.py`, and the financial correctness rules
   "subtitle": "Open a Payday Replay chat",
   "icon": "CalendarDays",
   "keywords": ["payday", "budget", "replay", "register"],
-  "prompt": "I want to check my finances for the next 30 days. Help me enter my register and run the Payday Replay analysis."
+  "prompt": "I want to check my next 30 days. Load the payday-replay skill first. Help me list my income and bills, ask me which flexible purchases may move and to which one alternative day, then run skills/payday-replay/replay.py on the finished register and report the numbers it returns without working anything out yourself."
 }
 ```
+
+Changed outside Kiro on Dec 4 2026 (no Kiro session, no money spent): the prompt now says to load the skill, confirm the authorized alternative days, run the tool and report only what it returns.
 
 No `argument` and no `autoSend`, the user reads the prompt before it sends, so
 they know what to expect from the conversation.
