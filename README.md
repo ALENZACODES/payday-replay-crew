@@ -103,10 +103,13 @@ entry.
 
 ## Installing in Kiro Crew
 
-> **Note.** The app has not been installed in a live Crew gateway. It was
-> validated with the test suite (`python -m pytest -q`) and the manifest
-> checks in `tests/test_manifest.py`. The curl commands below are the
-> documented install path for when a gateway is available.
+> **Note.** The app has not been installed in a live Crew gateway. On Dec 3
+> 2026 the `kirocrew` command was not on this machine, and the only way to get it
+> was `kiro-cli crew`, which downloads Crew and uses the Kiro account. The free
+> Kiro plan was already used up and nothing was to be paid for, so I did not run
+> it. The app was validated with the test suite (`python -m pytest -q`) and the
+> manifest checks in `tests/test_manifest.py` only. The curl commands below are
+> the documented install path for when a gateway is available.
 
 ```bash
 curl -X POST http://localhost:5476/api/apps/install \

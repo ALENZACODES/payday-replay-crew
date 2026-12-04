@@ -87,3 +87,9 @@ Copied `model.py`, `engine.py`, `optimizer.py`, and `api.py` verbatim from `../p
 
 **4 — Honesty**
 Added a note to the "Installing in Kiro Crew" section stating the app was not installed in a live Crew gateway and was validated with the test suite and manifest checks in this repo.
+
+## Hand fixes after the outside re-grade (Dec 3 2026, about 10 PM, no Kiro session)
+
+- `model.py` and `api.py` re-copied from the main repo at commit 8c6c472 so all four engine files are identical again; `engine/__init__.py` names that commit.
+- The coach prompt now says to run `replay.py` from the app folder and to search for it if the path is not found (the script itself works from any directory).
+- README says why no Crew install was tried: `kirocrew` was not on the machine and getting it needs `kiro-cli crew`, which uses the exhausted free plan.
