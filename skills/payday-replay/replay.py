@@ -10,7 +10,7 @@ runs the full Payday Replay engine, and prints:
     On-time low:  <amount>
     Ghost low:    <amount>          (only when ghost_delay_days > 0)
     Move: <label>  day N → day M   (one line per optimizer move, if any)
-    Ending balance: <amount>
+    Ending balance: <amount> (on time, original schedule, before any move)
     Replay worst:   <amount>
     Verdict: CLEAR, REPLAY CLEAR or NO SAFE REPLAY, then the one line message
     Schedules checked: <n>, <f> feasible
@@ -82,7 +82,7 @@ def main(argv=None):
         prefix = "Move" if safe else "Closest option (still short)"
         print(f"{prefix}: {move['label']}  day {move['from_day']} \u2192 day {move['to_day']}")
 
-    print(f"Ending balance: {fmt(on_time['ending'])}")
+    print(f"Ending balance: {fmt(on_time['ending'])} (on time, original schedule)")
     print(f"Replay worst:   {fmt(rep['worst'])}")
     print(f"Verdict: {result['verdict']}")
     print(result["message"])

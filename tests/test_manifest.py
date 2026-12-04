@@ -175,3 +175,18 @@ class TestContributesCommands:
     def test_check_a_month_command_exists(self, commands):
         ids = [c["id"] for c in commands]
         assert "check-a-month" in ids
+
+
+def test_bundled_engine_files_match_the_web_app_when_the_main_repo_is_beside_this_one():
+    """Added outside Kiro. The four engine files must be byte for byte the web app's docs/py files."""
+    import hashlib
+    from pathlib import Path
+    here = Path(__file__).resolve().parent.parent
+    main = here.parent / "payday-replay" / "docs" / "py"
+    if not main.is_dir():
+        import pytest
+        pytest.skip("web app repo is not next to this one")
+    for name in ("api.py", "engine.py", "model.py", "optimizer.py"):
+        a = hashlib.sha256((here / "skills" / "payday-replay" / "engine" / name).read_bytes()).hexdigest()
+        b = hashlib.sha256((main / name).read_bytes()).hexdigest()
+        assert a == b, name

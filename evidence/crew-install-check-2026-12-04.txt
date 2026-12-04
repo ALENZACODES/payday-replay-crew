@@ -1,0 +1,41 @@
+Kiro Crew 0.14.1 install check, run by hand outside Kiro on Dec 4 2026, no sign-in, no chat, no credits
+Isolated data home under /var/tmp, not the real ~/.kiro.
+
+== kirocrew doctor (platform and dependency lines; sign-in lines were not acted on) ==
+Kiro Crew Doctor 👻
+
+Platform
+  edition:     ✅ standalone
+  jail:        ⏭  no jail provider (public edition)
+Dependencies
+  kiro-cli:    ✅ /home/box/.local/bin/kiro-cli
+  claude-acp:  ⏭  claude-agent-acp not found (optional agent backend)
+               npm i -g @agentclientprotocol/claude-agent-acp
+  codex-acp:   ⏭  codex-acp not found (optional agent backend)
+               npm i -g @agentclientprotocol/codex-acp
+
+== app enable ==
+enabled payday-replay-crew
+Agents registered: 1
+Skills registered: 1
+
+== registered agent spec ==
+payday-replay-crew--payday-coach.json
+payday-replay-crew--payday-coach.template
+
+== installed skill output on the bundled sample ==
+On-time low:  -$85.00
+Ghost low:    -$130.00
+Move: Headphones  day 3 → day 11
+Move: Equipment  day 5 → day 12
+Ending balance: $470.00 (on time, original schedule)
+Replay worst:   $65.00
+Verdict: REPLAY CLEAR
+2 authorized changes lift the worst balance from -$130.00 to $65.00.
+Schedules checked: 4, 1 feasible
+
+== SHA-256, installed engine files vs the web app's docs/py ==
+api.py  identical  ff9fd5a92316eac7cdc090662dc43f24d5a2978cbfca9598dea7637bd6b975b2
+engine.py  identical  5df0aeb9bd7ea861096c3b0c0cccab152f44144f2d9da3b2ed3b748fbdec8053
+model.py  identical  4c6cfb5700a53b2f2bba33258a78d85b7efb426f46b8017217203684755b4a2c
+optimizer.py  identical  059098ee29de2033bce4924f528391cd75ff598f6fd8309a6bee04d86cdaa13a

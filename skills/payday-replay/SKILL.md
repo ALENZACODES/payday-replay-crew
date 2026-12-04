@@ -86,7 +86,7 @@ On-time low:  -$85.00
 Ghost low:    -$130.00
 Move: Headphones  day 3 → day 11
 Move: Equipment  day 5 → day 12
-Ending balance: $470.00
+Ending balance: $470.00 (on time, original schedule)
 Replay worst:   $65.00
 Verdict: REPLAY CLEAR
 2 authorized changes lift the worst balance from -$130.00 to $65.00.
@@ -99,7 +99,7 @@ Schedules checked: 4, 1 feasible
   by `ghost_delay_days`; omitted when `ghost_delay_days` is 0.
 - **Move** lines, each authorized date shift the optimizer chose; omitted when
   no moves are needed.
-- **Ending balance**, balance at end of the last day in the base timeline.
+- **Ending balance**, balance at the end of the last day of the original schedule with every paycheck on time. It is not the balance after the moves; say so when you report it.
 - **Replay worst**, worst balance after the recommended moves are applied.
 - **Verdict**, one of `CLEAR`, `REPLAY CLEAR` or `NO SAFE REPLAY`, followed by
   the one line message and how many permitted schedules were checked.

@@ -11,7 +11,7 @@ analysis, and reports back:
 - the worst day on the base timeline (on-time low)
 - what happens if your paycheck arrives late (ghost low)
 - the smallest date changes that keep every day above zero (replay moves)
-- your ending balance after those moves
+- your ending balance, which is the on-time ending balance of the original schedule before any move
 
 The numbers are produced by the same Python engine used in the web app. The
 engine modules live in `skills/payday-replay/engine/` and are copied verbatim
@@ -113,19 +113,21 @@ Kiro Crew's publishing guide says a local folder can be installed with `kirocrew
 
 ## Installing in Kiro Crew
 
-> **What was checked, and what was not (Dec 3 to 4 2026).** I installed the
-> standalone Kiro Crew command line (`kirocrew` 0.14.1, from the installer on
-> download.crew.kiro.dev) into a throwaway home folder, with no sign in and no
-> Kiro credits. `kirocrew app install` accepted this folder, the app showed as
-> `payday-replay-crew 0.1.0`, and after I trusted this one app in that throwaway
-> configuration, `kirocrew app enable` registered it and its skill. A local gateway
-> then started on port 5477, and its apps route returned this manifest with the
-> app enabled, including the Check a month command. Two things were not
-> verified. The gateway did not write the coach agent's derived spec (it refuses
-> to write specs from that throwaway home folder), so the agent did not register
-> there. And I never opened a chat, because that needs a signed in Kiro account and
-> credits and nothing was to be paid for. So this is an install and manifest check,
-> not a chat test. The command line tool itself is covered by `tests/test_replay_cli.py`.
+> **What was checked, and what was not (Dec 4 2026).** I installed the
+> standalone Kiro Crew command line (`kirocrew` 0.14.1) into an isolated home
+> folder, with no sign in and no Kiro credits, and ran `kirocrew doctor`.
+> `kirocrew app install` accepted this folder, and after I trusted this one app in
+> that isolated configuration, `kirocrew app enable` reported `Agents registered: 1`
+> and `Skills registered: 1`. The coach agent's spec was written, the installed
+> skill ran on the bundled sample and printed the same numbers as the web app, and
+> the four installed engine files have the same SHA-256 as the web app's. The
+> output is saved in `evidence/crew-install-check-2026-12-04.txt`. One thing to know:
+> an earlier try failed to register the agent because that install sat under `/tmp`,
+> and Kiro Crew refuses to write agent specs from a checkout in the system temp
+> folder. Install it from a normal folder. What was not verified: I never opened a
+> chat, because that needs a signed in Kiro account and credits and nothing was to
+> be paid for. So this is an install, registration and command line check, not a
+> chat test. The command line tool itself is covered by `tests/test_replay_cli.py`.
 
 ```bash
 kirocrew app install /absolute/path/to/payday-replay-crew

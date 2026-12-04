@@ -82,6 +82,10 @@ class TestSampleScenario:
     def test_ending_label_present(self, result):
         assert "Ending balance:" in result.stdout
 
+    def test_ending_balance_says_it_is_the_on_time_original_schedule(self, result):
+        line = [l for l in result.stdout.splitlines() if l.startswith("Ending balance:")][0]
+        assert "on time, original schedule" in line
+
     def test_replay_worst_label_present(self, result):
         assert "Replay worst:" in result.stdout
 
