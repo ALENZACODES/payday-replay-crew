@@ -93,3 +93,8 @@ Added a note to the "Installing in Kiro Crew" section stating the app was not in
 - `model.py` and `api.py` re-copied from the main repo at commit 8c6c472 so all four engine files are identical again; `engine/__init__.py` names that commit.
 - The coach prompt now says to run `replay.py` from the app folder and to search for it if the path is not found (the script itself works from any directory).
 - README says why no Crew install was tried: `kirocrew` was not on the machine and getting it needs `kiro-cli crew`, which uses the exhausted free plan.
+
+## Hand fixes after the second outside re-grade (Dec 3 2026, about 10 PM, no Kiro session)
+
+- `api.py` re-copied from the main repo at commit a8c7601 (strict save version, validated scenario returned from `load_save`); the four engine files are identical again.
+- Privacy wording corrected in `app.json` and `.kiro/steering/product.md`: the calculation runs locally and sends nothing, but what is typed in chat still goes to the model that runs the agent.

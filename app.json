@@ -12,7 +12,7 @@
     "Numbers are identical to the Payday Replay web app. same engine, same rules",
     "Ghost Mode shows what happens if your paycheck is late by up to 5 days",
     "Replay optimizer finds the fewest authorized date changes that keep every timeline above zero",
-    "No bank link, no account, no data sent anywhere. runs locally"
+    "No bank link and no account. The calculation runs locally and sends nothing. What you type in chat still goes to the model that runs the agent"
   ],
   "agents": ["agents/payday-coach.json"],
   "skills": ["skills/payday-replay"],

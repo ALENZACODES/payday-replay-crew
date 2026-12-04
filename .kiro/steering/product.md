@@ -14,7 +14,7 @@ the same author (John Khan, Toronto, Ontario).
 - The app is agent-only: no UI page, no backend, no build step.
 - Promise: the numbers produced by this app are always identical to those
   produced by the Payday Replay web app for the same input.
-- Privacy: scenarios are processed locally by the agent. No financial data
-  leaves the machine.
+- Privacy: the calculation script runs locally and makes no network calls.
+  Messages typed in chat still reach whatever model runs the agent.
 - Out of scope: bank sync, investing, payments, multiplayer, persistent storage
   of scenarios.
