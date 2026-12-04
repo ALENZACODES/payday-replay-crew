@@ -5,7 +5,14 @@
   "description": "Chat companion to the Payday Replay web app. Enter a 30-day register in conversation and get the on-time low, ghost low, replay moves, and ending balance. no browser needed.",
   "author": "John Khan",
   "license": "MIT",
-  "tags": ["finance", "budget", "payday", "replay", "cash-flow", "register"],
+  "tags": [
+    "finance",
+    "budget",
+    "payday",
+    "replay",
+    "cash-flow",
+    "register"
+  ],
   "highlights": [
     "Enter transactions in plain language and let the agent assemble the register for you",
     "Get the on-time low, ghost low, replay moves, and ending balance in chat",
@@ -14,8 +21,12 @@
     "Replay optimizer finds the fewest authorized date changes that keep every timeline above zero",
     "No bank link and no account. The calculation runs locally and sends nothing. What you type in chat still goes to the model that runs the agent"
   ],
-  "agents": ["agents/payday-coach.json"],
-  "skills": ["skills/payday-replay"],
+  "agents": [
+    "agents/payday-coach.json"
+  ],
+  "skills": [
+    "skills/payday-replay"
+  ],
   "contributes": {
     "commands": [
       {
@@ -23,12 +34,23 @@
         "title": "Check a month",
         "subtitle": "Open a Payday Replay chat",
         "icon": "CalendarDays",
-        "keywords": ["payday", "budget", "replay", "register", "shortfall", "ghost"],
+        "keywords": [
+          "payday",
+          "budget",
+          "replay",
+          "register",
+          "shortfall",
+          "ghost"
+        ],
         "prompt": "I want to check my finances for the next 30 days. Help me enter my register and run the Payday Replay analysis."
       }
     ]
   },
   "permissions": {
     "network": false
-  }
+  },
+  "iconPath": "assets/icon.png",
+  "screenshots": [
+    "assets/screenshots/main.png"
+  ]
 }

@@ -101,6 +101,10 @@ validation rules: kebab-case name, semver version, non-empty required fields,
 relative paths that exist inside the app root, and the `check-a-month` command
 entry.
 
+## Local install notes
+
+Kiro Crew's publishing guide says a local folder can be installed with `kirocrew app install /absolute/path/to/payday-replay-crew`, or by sending that path to the Crew gateway's `/api/apps/install` route. A local install copies and registers the app and does not run an `onInstall` step. This app needs none: it is a manifest, one agent, one skill and a standard library Python script, with no build and no dependencies beyond Python 3. The store art is `assets/icon.png` (512 by 512, opaque) and `assets/screenshots/main.png`, which is a picture of the command line tool's output on the bundled sample, not a Crew chat. I have not run this install, because `kirocrew` was not available here and getting it uses the Kiro account. After installing, the first thing to try is the Cmd+K command "Check a month", then paste the sample month.
+
 ## Installing in Kiro Crew
 
 > **Note.** The app has not been installed in a live Crew gateway. On Dec 3
