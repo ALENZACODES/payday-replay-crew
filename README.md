@@ -118,7 +118,12 @@ is not cloned next to this one, so a lone clone shows 57 passed and 1 skipped.
 NO SAFE REPLAY, two jobs and a benefit, a paycheck pushed past the last day, and a bad input) from a
 file and from standard input, compares the exact output with `verification/expected`, and prints the
 engine hashes. See [verification/README.md](verification/README.md). GitHub Actions runs it and the
-tests on every push. The chat inside Kiro Crew is still untested.
+tests on every push. The workflow checks out the web app at a fixed commit (38ccd21, Build 14), not
+its main branch, so the comparison cannot drift. The chat inside Kiro Crew is still untested.
+
+Build 14 copied the web app's engine again. It now also has a payday stress test and a minimum cash
+cushion (`api.stress_test`, `min_buffer`); the coach's command line does not use them yet, so its
+output for every fixture is unchanged.
 
 `tests/test_manifest.py` checks `app.json` against the Kiro Crew manifest
 validation rules: kebab-case name, semver version, non-empty required fields,

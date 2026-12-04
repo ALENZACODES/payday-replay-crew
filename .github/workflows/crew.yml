@@ -21,6 +21,9 @@ jobs:
       - uses: actions/checkout@v4
         with:
           repository: ALENZACODES/payday-replay
+          # Pinned to the web app commit whose docs/py this engine was copied from (Build 14, Kiro session 8),
+          # so a later change on the web app's main branch cannot change what this check compares against.
+          ref: 38ccd21f0be3af67a96d28dd6fcff8bb64fb7266
           path: payday-replay   # lets verify_bundle.py compare the engine with the web app's docs/py
       - uses: actions/setup-python@v5
         with:
