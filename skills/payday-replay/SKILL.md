@@ -113,8 +113,9 @@ Schedules checked: 4, 1 feasible
 
 With the sample and a three day delay (`ghost_delay_days` 3) no authorized
 schedule is safe, so the tool prints `NO SAFE REPLAY`, labels the line
-`Closest option (still short): Equipment  day 5 → day 12` and reports a
-replay worst of `-$30.00`. Always tell the user the verdict first. Never call a
+`Closest option (still short):` with two lines, Headphones day 3 → day 11 and
+Equipment day 5 → day 12, and reports a replay worst of `-$30.00`. Several
+schedules reach -$30.00; this one is below zero for 1 day instead of 3. Always tell the user the verdict first. Never call a
 `NO SAFE REPLAY` result safe, and never describe the closest option as a fix.
 
 When the scenario is invalid, `replay.py` prints the error messages and exits

@@ -106,10 +106,11 @@ python -m pytest -q
 `tests/test_replay_cli.py` runs the CLI on the sample scenario and checks the
 four reference values (-$85.00, -$130.00, $65.00, $470.00) plus both move
 labels, the exit codes, the no-ghost case and the verdict line (including
-NO SAFE REPLAY with a three day delay). The suite has 57 tests: 46 written with
-Kiro and 11 added outside Kiro (the verdict line, the ending balance wording, a check that the
-bundled engine files match the web app's, standard input mode, the agent's temp file rules and the
-verification bundle).
+NO SAFE REPLAY with a three day delay). The suite has 58 tests: 46 written with
+Kiro and 12 added outside Kiro (the verdict line, the ending balance wording, a check that the
+bundled engine files match the web app's, standard input mode, the agent's temp file rules, the
+verification bundle and the closest option tie break). One of them skips when the web app repository
+is not cloned next to this one, so a lone clone shows 57 passed and 1 skipped.
 
 ## Verification bundle
 

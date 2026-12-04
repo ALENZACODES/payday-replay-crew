@@ -216,3 +216,11 @@ def test_skill_md_only_points_at_files_that_ship_with_the_app():
     assert "../payday-replay/docs/sample.json" not in text
     assert os.path.exists(os.path.join(_ROOT, "skills", "payday-replay", "sample.json"))
     assert "skills/payday-replay/sample.json" in text
+
+
+def test_dead_end_closest_option_has_fewest_days_below_zero():
+    # Moving Equipment alone and moving both purchases both reach -$30.00. Moving both is below zero
+    # for 1 day instead of 3, so the closest option lists both (added outside Kiro, build 13).
+    out = _run_with_delay(3).stdout
+    assert "Closest option (still short): Headphones  day 3 → day 11" in out
+    assert "Closest option (still short): Equipment  day 5 → day 12" in out
