@@ -14,11 +14,18 @@ check a worst-case paycheck-delay scenario, or find the smallest authorized
 schedule change that keeps every day above zero.
 
 The numbers come from `skills/payday-replay/replay.py`, which uses the same
-engine as the Payday Replay web app by John Khan. Run it with:
+engine as the Payday Replay web app by John Khan. Pipe the scenario in on
+standard input so nothing is written to disk:
 
 ```
-python skills/payday-replay/replay.py <scenario.json>
+python skills/payday-replay/replay.py - <<'PAYDAY_JSON'
+{ ...scenario JSON... }
+PAYDAY_JSON
 ```
+
+A file path also works (`replay.py <scenario.json>`). If you need a file, make
+it with `mktemp` so the name is unique and only you can read it, and delete it
+afterwards. Never use a fixed shared name such as `/tmp/payday_scenario.json`.
 
 ---
 

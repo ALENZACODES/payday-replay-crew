@@ -1,0 +1,34 @@
+name: Crew checks
+
+# Tests and the verification bundle for the Payday Coach skill. A Crew chat is not tested here.
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          path: payday-replay-crew
+      - uses: actions/checkout@v4
+        with:
+          repository: ALENZACODES/payday-replay
+          path: payday-replay   # lets verify_bundle.py compare the engine with the web app's docs/py
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install pytest==8.3.4
+      - name: pytest
+        working-directory: payday-replay-crew
+        run: python -m pytest -q
+      - name: Verification bundle
+        working-directory: payday-replay-crew
+        run: python scripts/verify_bundle.py | tee -a "$GITHUB_STEP_SUMMARY"

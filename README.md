@@ -1,5 +1,7 @@
 # Payday Replay Crew
 
+[![Crew checks](https://github.com/ALENZACODES/payday-replay-crew/actions/workflows/crew.yml/badge.svg)](https://github.com/ALENZACODES/payday-replay-crew/actions/workflows/crew.yml)
+
 A Kiro Crew companion to [Payday Replay](https://github.com/ALENZACODES/payday-replay) ([live app](https://alenza.dev/payday-replay/)), by John Khan,
 Toronto, Ontario. It brings the same 30-day cash-flow analysis into a Crew chat
 session so you can check a month without opening a browser.
@@ -55,8 +57,13 @@ modified here. If you update the web app engine, copy the new versions into
 ## Running the CLI tool directly
 
 ```
+python skills/payday-replay/replay.py - < path/to/scenario.json   # standard input, nothing written to disk
 python skills/payday-replay/replay.py path/to/scenario.json
 ```
+
+The Payday Coach agent uses the standard input form, so a month never sits in a
+shared temp folder. If it ever needs a file it makes a private one with
+`mktemp` and deletes it afterwards.
 
 The scenario JSON format matches `skills/payday-replay/sample.json` (the
 canonical sample bundled in this repo):
@@ -99,9 +106,18 @@ python -m pytest -q
 `tests/test_replay_cli.py` runs the CLI on the sample scenario and checks the
 four reference values (-$85.00, -$130.00, $65.00, $470.00) plus both move
 labels, the exit codes, the no-ghost case and the verdict line (including
-NO SAFE REPLAY with a three day delay). The suite has 52 tests: 46 written with
-Kiro and 6 added outside Kiro (the verdict line, the ending balance wording and a check that the
-bundled engine files match the web app's).
+NO SAFE REPLAY with a three day delay). The suite has 57 tests: 46 written with
+Kiro and 11 added outside Kiro (the verdict line, the ending balance wording, a check that the
+bundled engine files match the web app's, standard input mode, the agent's temp file rules and the
+verification bundle).
+
+## Verification bundle
+
+`python scripts/verify_bundle.py` reruns five fixtures in `verification/fixtures` (a clear replay,
+NO SAFE REPLAY, two jobs and a benefit, a paycheck pushed past the last day, and a bad input) from a
+file and from standard input, compares the exact output with `verification/expected`, and prints the
+engine hashes. See [verification/README.md](verification/README.md). GitHub Actions runs it and the
+tests on every push. The chat inside Kiro Crew is still untested.
 
 `tests/test_manifest.py` checks `app.json` against the Kiro Crew manifest
 validation rules: kebab-case name, semver version, non-empty required fields,

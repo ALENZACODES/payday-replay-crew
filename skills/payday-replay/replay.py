@@ -2,6 +2,7 @@
 """Payday Replay CLI.
 
 Usage:
+    python replay.py -                 (scenario JSON on standard input, no file written)
     python replay.py <scenario.json>
 
 Reads a scenario JSON file (same format as sample.json, which sits next to this file),
@@ -47,13 +48,17 @@ def main(argv=None):
         argv = sys.argv[1:]
 
     if len(argv) != 1:
-        print("usage: replay.py <scenario.json>", file=sys.stderr)
+        print("usage: replay.py - (scenario JSON on stdin) | replay.py <scenario.json>", file=sys.stderr)
         sys.exit(1)
 
     path = argv[0]
     try:
-        with open(path, encoding="utf-8") as fh:
-            data = json.load(fh)
+        if path == "-":
+            # Preferred: the agent pipes the scenario in, so nothing is written to a shared temp folder.
+            data = json.load(sys.stdin)
+        else:
+            with open(path, encoding="utf-8") as fh:
+                data = json.load(fh)
     except FileNotFoundError:
         print(f"error: file not found: {path}", file=sys.stderr)
         sys.exit(1)

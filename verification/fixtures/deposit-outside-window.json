@@ -1,0 +1,37 @@
+{
+ "name": "Paycheck pushed past the last day",
+ "start_balance": "500.00",
+ "horizon_days": 14,
+ "ghost_delay_days": 3,
+ "transactions": [
+  {
+   "id": "food",
+   "label": "Groceries",
+   "amount": "-150.00",
+   "day": 4,
+   "kind": "fixed"
+  },
+  {
+   "id": "phone",
+   "label": "Phone",
+   "amount": "-80.00",
+   "day": 10,
+   "kind": "fixed"
+  },
+  {
+   "id": "concert",
+   "label": "Concert",
+   "amount": "-200.00",
+   "day": 12,
+   "kind": "flexible",
+   "alt_day": 14
+  },
+  {
+   "id": "pay",
+   "label": "Paycheck",
+   "amount": "900.00",
+   "day": 13,
+   "kind": "income"
+  }
+ ]
+}

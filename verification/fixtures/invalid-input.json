@@ -1,0 +1,15 @@
+{
+ "name": "Broken entry",
+ "start_balance": "100.00",
+ "horizon_days": 30,
+ "ghost_delay_days": 0,
+ "transactions": [
+  {
+   "id": "x",
+   "label": "Mystery",
+   "amount": "12,3456",
+   "day": 40,
+   "kind": "fixed"
+  }
+ ]
+}

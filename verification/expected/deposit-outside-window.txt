@@ -1,0 +1,8 @@
+On-time low:  $70.00
+Ghost low:    $70.00
+Ending balance: $970.00 (on time, original schedule)
+Replay worst:   $70.00
+Verdict: CLEAR
+No shortfall in any timeline. Nothing needs to move.
+Schedules checked: 2, 2 feasible
+exit 0

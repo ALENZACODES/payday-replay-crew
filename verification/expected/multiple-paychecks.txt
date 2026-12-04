@@ -1,0 +1,9 @@
+On-time low:  $100.00
+Ghost low:    -$420.00
+Closest option (still short): Birthday gift  day 10 → day 21
+Ending balance: $930.00 (on time, original schedule)
+Replay worst:   -$300.00
+Verdict: NO SAFE REPLAY
+No authorized schedule keeps every timeline at or above zero. The closest option reaches -$300.00.
+Schedules checked: 2, 0 feasible
+exit 0

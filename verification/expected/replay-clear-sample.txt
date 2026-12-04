@@ -1,0 +1,10 @@
+On-time low:  -$85.00
+Ghost low:    -$130.00
+Move: Headphones  day 3 → day 11
+Move: Equipment  day 5 → day 12
+Ending balance: $470.00 (on time, original schedule)
+Replay worst:   $65.00
+Verdict: REPLAY CLEAR
+2 authorized changes lift the worst balance from -$130.00 to $65.00.
+Schedules checked: 4, 1 feasible
+exit 0
