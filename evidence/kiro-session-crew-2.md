@@ -98,3 +98,7 @@ Added a note to the "Installing in Kiro Crew" section stating the app was not in
 
 - `api.py` re-copied from the main repo at commit a8c7601 (strict save version, validated scenario returned from `load_save`); the four engine files are identical again.
 - Privacy wording corrected in `app.json` and `.kiro/steering/product.md`: the calculation runs locally and sends nothing, but what is typed in chat still goes to the model that runs the agent.
+
+## Hand sync after the bill import change (Dec 3 2026, no Kiro session)
+
+`api.py` re-copied from the main repo at commit d9b8126. It now has bill import functions that load `bills.py` only when called. The Crew app does not use them and does not ship `bills.py`, so its behaviour is unchanged.
