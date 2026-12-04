@@ -99,8 +99,9 @@ python -m pytest -q
 `tests/test_replay_cli.py` runs the CLI on the sample scenario and checks the
 four reference values (-$85.00, -$130.00, $65.00, $470.00) plus both move
 labels, the exit codes, the no-ghost case and the verdict line (including
-NO SAFE REPLAY with a three day delay). The suite has 50 tests: 46 written with
-Kiro and 4 added outside Kiro for the verdict line.
+NO SAFE REPLAY with a three day delay). The suite has 52 tests: 46 written with
+Kiro and 6 added outside Kiro (the verdict line, the ending balance wording and a check that the
+bundled engine files match the web app's).
 
 `tests/test_manifest.py` checks `app.json` against the Kiro Crew manifest
 validation rules: kebab-case name, semver version, non-empty required fields,
